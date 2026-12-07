@@ -8,13 +8,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Slabo+13px&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
     <title>Home | Eugene G.</title>
 </head>
 
 <body>
     <header>
         <h1>Home</h1>
-        <nav class="nav-container">
+
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-container">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav id="nav-container">
             <a href="index.html" class="nav-item">Home</a>
             <a href="projects.html" class="nav-item">Work</a>
             <a href="about.html" class="nav-item">About me</a>

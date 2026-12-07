@@ -8,13 +8,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Slabo+13px&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
     <title>About Me | Eugene G.</title>
 </head>
 
 <body>
     <header>
         <h1>About Me</h1>
-        <nav class="nav-container">
+
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-container">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav id="nav-container">
             <a href="index.html" class="nav-item">Home</a>
             <a href="projects.html" class="nav-item">Work</a>
             <a href="about.html" class="nav-item">About me</a>
@@ -40,31 +48,32 @@
             <p>Please feel free to reach out to me using the form below!</p>
         </section>
         <section>
-            <form id="contact-form" class="contact-form">
-                <div id="error-summary" role="alert" tabindex="-1" hidden></div>
+            <form id="contact-form" novalidate>
                 <fieldset class="info-fieldset">
                     <legend>Contact Form</legend>
                     <div>
                         <label for="name">Name *</label>
                         <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name"
-           required aria-describedby="name-error">
+                            required aria-describedby="name-error">
                         <span class="error" id="name-error"></span>
                     </div>
                     <br>
                     <div>
                         <label for="email">Email *</label>
                         <input type="email" id="email" name="email" placeholder="Your email" autocomplete="email"
-           required aria-describedby="email-error">
+                            required aria-describedby="email-error">
                         <span class="error" id="email-error"></span>
                     </div>
                     <br>
                     <label for="message">Message *</label>
-                    <textarea id="message" name="message" placeholder="Your message" rows="5" required aria-describedby="message-error"></textarea>
+                    <textarea id="message" name="message" placeholder="Your message" rows="4" required
+                        aria-describedby="message-error"></textarea>
                     <span class="error" id="message-error"></span>
                 </fieldset>
-                    <br>
-                
+                <br>
+
                 <button type="submit">Send</button>
+                <p id="form-status" role="status" aria-live="polite"></p>
                 <button type="reset">Reset</button>
             </form>
         </section>
