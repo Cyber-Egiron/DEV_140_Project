@@ -6,6 +6,8 @@ if (contactForm) {
     const nameError = document.querySelector('#name-error');
     const emailField = document.querySelector('#email');
     const emailError = document.querySelector('#email-error');
+    const phoneField = document.querySelector('#phone');
+    const phoneError = document.querySelector('#phone-error');
     const messageField = document.querySelector('#message');
     const messageError = document.querySelector('#message-error');
 
@@ -32,6 +34,15 @@ if (contactForm) {
             emailField.setAttribute('aria-invalid', 'false');
         }
 
+        if (phoneField.value.trim() === '') {
+            phoneError.textContent = 'Phone number is required.';
+            phoneField.setAttribute('aria-invalid', 'true');
+            firstInvalid = phoneField;
+        } else {
+            phoneError.textContent = '';
+            phoneField.setAttribute('aria-invalid', 'false');
+        }
+
         if (messageField.value.trim() === '') {
             messageError.textContent = 'A message is required.';
             messageField.setAttribute('aria-invalid', 'true');
@@ -49,6 +60,10 @@ if (contactForm) {
     emailField.addEventListener("input", function () {
         emailError.textContent = "";
         emailField.setAttribute("aria-invalid", "false");
+    });
+    phoneField.addEventListener("input", function () {
+        phoneError.textContent = "";
+        phoneField.setAttribute("aria-invalid", "false");
     });
     messageField.addEventListener("input", function () {
         messageError.textContent = "";
@@ -70,13 +85,13 @@ toggle.addEventListener('click', () => {
 });
 
 nav.addEventListener('click', (event) => {
-    if (e.target.classList.contains('nav-item')) {
+    if (event.target.classList.contains('nav-item')) {
         closeMenu();
     }
 });
 
 document.addEventListener('keydown', (event) => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
         closeMenu();
         toggle.focus();
     }
